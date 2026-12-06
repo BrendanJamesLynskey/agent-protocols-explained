@@ -153,12 +153,12 @@ while (r !== null && "result" in r && r.result.resultType === "input_required" &
   choices={["One per waiting call", "Zero", "One per server"]}
   answer={1}
   q="In 2026-07-28, how many response streams does a server hold open while a user thinks about an elicitation?"
-  href="#pr-reverse-maths"
-  more="State and connections"
+  href="#pr-input-required"
+  more="input_required and a retry"
 >
-  Zero: the call has already returned `input_required`. In 2025-11-25 the
-  server holds one stream per waiting call, $\lambda\, t_h$ of them by Little's
-  law.
+  Zero: the call has already returned `input_required`, so nothing waits on
+  the server. In 2025-11-25 the server holds one open call for every user who
+  is still thinking.
 </Check>
 
 </CheckYourself>
