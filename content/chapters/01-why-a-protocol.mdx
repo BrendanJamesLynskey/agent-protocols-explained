@@ -102,7 +102,7 @@ if (name === "add") {
     "They send the same bytes",
   ]}
   answer={1}
-  q="The same tour (a ping and one use of each primitive) in both revisions: which sends more bytes of JSON?"
+  q="The same tour (one use of each primitive, with a handshake and a ping where the revision has them) in both revisions: which sends more bytes of JSON?"
   href="#pr-tour-bytes"
   more="One tour, two revisions"
 >
@@ -117,8 +117,8 @@ if (name === "add") {
   choices={["None", "Half of them", "All but one"]}
   answer={0}
   q="One agent with its own M tools: how many adapters does a shared protocol save?"
-  href="#pr-adapters-maths"
-  more="The adapter count"
+  href="#pr-mcp"
+  more="What the protocol saves"
 >
   None: with $N = 1$, $NM = M$ and $N + M = M + 1$. The saving,
   $NM/(N+M)$, grows with the size of the ecosystem; one agent and its own tools

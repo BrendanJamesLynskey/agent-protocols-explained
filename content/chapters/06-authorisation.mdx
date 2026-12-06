@@ -7,6 +7,8 @@
 
 <Layer kind="concept">
 
+<span id="pr-oauth-steps" />
+
 A local MCP server over stdio runs as the user and needs no protocol-level sign-in. A server reached over HTTP does: it is a **protected resource** in OAuth's terms, and the client must get a token for it. The 2026-07-28 revision's [authorization page](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization) (accessed 2026-10-08) builds the flow from OAuth 2.1 and five RFCs, and every step in the chart is one of them. With everything configured correctly the dance takes <V of="oauth.ok.steps" fmt="int" /> steps, <V of="oauth.ok.http" fmt="int" /> of them HTTP messages.
 
 **Discovery.** The first request has no token, so the server answers `401` with `WWW-Authenticate: Bearer resource_metadata="…"`. The client reads the server's **protected-resource metadata** ([RFC 9728](https://www.rfc-editor.org/rfc/rfc9728)), which names its authorisation server, then that server's own metadata ([RFC 8414](https://www.rfc-editor.org/rfc/rfc8414)), and checks the issuer in it is the one it asked for.
@@ -127,8 +129,8 @@ if (
   of="oauth.ok.http"
   fmt="int"
   q="With everything configured correctly, how many of the sign-in flow's steps are HTTP messages?"
-  href="#pr-registration"
-  more="Discovery and registration"
+  href="#pr-oauth-steps"
+  more="The flow, step by step"
 >
   Out of <V of="oauth.ok.steps" fmt="int" /> steps. The rest happen inside
   the client, the browser or the authorisation server: making the verifier,
