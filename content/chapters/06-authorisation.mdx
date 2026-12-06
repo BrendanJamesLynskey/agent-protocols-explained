@@ -37,13 +37,13 @@ The tokens are opaque strings with their claims kept beside them (a real server 
 
 <Layer kind="maths">
 
-PKCE turns a secret the client never sends into a check the server can make later. With a verifier $v$ of 43 to 128 characters,
+PKCE turns a secret the client never sends into a check the server can make later. With a verifier $v$ of 43 to 128 characters (a random secret the client makes up), the code challenge $c$ is
 
 $$
 c = \operatorname{BASE64URL}\big(\operatorname{SHA256}(v)\big)
 $$
 
-goes out with the user in the first leg; $v$ goes straight to the token endpoint in the second, and the authorisation server accepts the code only if it recomputes $c$ from $v$. An attacker who intercepts the code needs a $v'$ with $\operatorname{SHA256}(v') = \operatorname{SHA256}(v)$: a preimage of SHA-256. Forty-three characters from the 66 the RFC allows carry about $43 \log_2 66 \approx 260$ bits, so guessing is out too.
+and $c$ goes out with the user in the first leg; $v$ goes straight to the token endpoint in the second, and the authorisation server accepts the code only if it recomputes $c$ from $v$. An attacker who intercepts the code needs a $v'$ with $\operatorname{SHA256}(v') = \operatorname{SHA256}(v)$: a preimage of SHA-256. Forty-three characters from the 66 the RFC allows carry about $43 \log_2 66 \approx 260$ bits, so guessing is out too.
 
 The audience check is set membership: the server accepts a token $t$ only if $\text{resource}_{\text{self}} \in \text{aud}(t)$. Choose **wrong audience**: the token is valid, signed by the right issuer, unexpired, and still refused.
 
