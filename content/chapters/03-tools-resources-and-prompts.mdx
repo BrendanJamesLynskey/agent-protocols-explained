@@ -37,7 +37,7 @@ The server is the small fixture server the conformance recordings use (written w
 
 <span id="pr-primitive-maths" />
 
-For a path $p$ (its list and its get), the bytes on the wire are $B_p = \sum_{m \in p} |m|$ over its messages $m$. What matters for the model is different: the tokens $T$ that land in its context. A tool adds its definition $d$ to **every** model call, so over $n$ turns the tool path costs
+For a path $p$ (its list and its get), the bytes on the wire are $B_p = \sum_{m \in p} |m|$ over its messages $m$. What matters for the model is different: the tokens $T$ that land in its context ($T(x)$ is the token count of $x$). A tool adds its definition $d$ to **every** model call, so over $n$ turns the tool path costs $T_{\text{tool}}$, with $T(\text{result})$ the tokens of one result:
 
 $$
 T_{\text{tool}} \approx n\,T(d) + T(\text{result}),
